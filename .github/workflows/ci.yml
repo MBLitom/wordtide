@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [verify/ci-matrix-141]
   pull_request:
 
 permissions:
@@ -16,11 +16,23 @@ concurrency:
 
 jobs:
   ci:
-    name: ci
-    runs-on: ubuntu-latest
+    name: ${{ matrix.check }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            check: ci
+          - os: windows-latest
+            check: ci (Windows)
+          - os: macos-latest
+            check: ci (macOS)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -29,7 +41,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx --yes web-ext@8 lint --source-dir output/firefox-mv3
+      - if: runner.os == 'Linux'
+        run: npx --yes web-ext@8 lint --source-dir output/firefox-mv3
 
   verify:
     name: verify
@@ -37,6 +50,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -68,6 +83,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
