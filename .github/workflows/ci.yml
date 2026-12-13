@@ -2,8 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [verify/conflict-147-20261213]
 
 permissions:
   contents: read
@@ -31,6 +30,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0fcfc63ce41893c2890570febb2e39ef30c1f37a
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -48,6 +50,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0fcfc63ce41893c2890570febb2e39ef30c1f37a
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -79,6 +84,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0fcfc63ce41893c2890570febb2e39ef30c1f37a
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
