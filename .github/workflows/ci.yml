@@ -2,8 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [verify/post-anki-149-macos15intel-20261214]
 
 permissions:
   contents: read
@@ -26,11 +25,14 @@ jobs:
             check: ci
           - os: windows-latest
             check: ci (Windows)
-          - os: macos-latest
+          - os: macos-15-intel
             check: ci (macOS)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0066230dd169228389ce92233c63e02e16eb3a3b
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -48,6 +50,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0066230dd169228389ce92233c63e02e16eb3a3b
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -79,6 +84,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 0066230dd169228389ce92233c63e02e16eb3a3b
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
