@@ -108,7 +108,7 @@ npm run build:pack:it -- ../wordtide-data/en_50k.txt ../wordtide-data/en-it.sqli
 npm run build:pack:pt -- ../wordtide-data/en_50k.txt ../wordtide-data/en-pt.sqlite3 ../wordtide-data/pt-en.sqlite3 ../wordtide-data/pt_br_50k.txt ../wordtide-data/pt_50k.txt
 ```
 
-The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/italian.test.ts` and `test/portuguese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/italian.test.ts`, `test/portuguese.test.ts` and `test/dutch.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
 ### Rebuild the Dutch word list
 

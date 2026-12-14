@@ -15,7 +15,7 @@ Chrome and Edge take the **name** and the **summary** from the manifest, so the 
 | Field | Chrome | Edge | Firefox (AMO) |
 | --- | --- | --- | --- |
 | Name | `extStoreName`: **wordtide: learn languages while you browse** (42 of 75 characters) | same, from the manifest | `extName`: **wordtide: learn languages while you browse** (42 of 50 characters). The manifest says `wordtide`; type this in the listing form |
-| Summary | `extDescription`, 128 of 132 characters | same, from the manifest | same text, 250 characters allowed |
+| Summary | `extDescription`, 129 of 132 characters | same, from the manifest | same text, 250 characters allowed |
 | Long description | up to 16,000 characters, plain text | 250 to 10,000 characters | up to 15,000 characters |
 | Category | Education | pick the closest one in Partner Center (Education if it is listed, otherwise Productivity) | Language Support (and, if it offers a second one, Education) |
 | Screenshots | up to 5, 1280×800 | up to 6, 1280×800 | any size; use the same five |
@@ -26,7 +26,7 @@ Edge reuses the Chrome copy and the Chrome package (`npm run zip:edge` builds th
 
 ## Summary
 
-Use this text. It is the manifest description, so it is already in the zips (128 characters, plain text).
+Use this text. It is the manifest description, so it is already in the zips (129 characters, plain text).
 
 ```text
 Free and offline. Swap words as you read into Spanish, French, German, Japanese, Italian, Portuguese or Dutch. No account needed.
@@ -39,7 +39,7 @@ Use this for the Chrome Web Store detailed description, the Edge description and
 ```text
 wordtide: the free, open-source Toucan alternative. Learn Spanish, French, German, Japanese, Italian, Portuguese or Dutch on the pages you already read. No account, no tracking, works offline, on Chrome, Firefox and Edge.
 
-You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, German, Italian, or Portuguese. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French, Italian, or Portuguese word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
+You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, German, Italian, Portuguese, or Dutch. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French, Italian, Portuguese, or Dutch word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
 From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America, and for Portuguese Brazil or Portugal: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. Press Alt+Shift+W to turn it off or on; change that shortcut in the browser. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, add a file's word marks to the ones already here, or forget the words in one language.
 
@@ -47,7 +47,7 @@ Your level moves up when at least 10 of the words you marked at that level are k
 
 Words at your level can swap, and so can words you marked as still learning. "A few", "Some", and "Lots" leave about 40, 20, and 10 words between swaps, and stop at 15, 30, and 60 swaps on a page. Code, form fields, editors, and buttons are skipped.
 
-English to Spanish, English to French, English to Japanese, English to German, English to Italian, English to Portuguese, and English to Dutch. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, German, Italian, and Portuguese are nouns and adjectives. French, German, Italian, and Portuguese nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
+English to Spanish, English to French, English to Japanese, English to German, English to Italian, English to Portuguese, and English to Dutch. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, German, Italian, Portuguese, and Dutch packs contain nouns and adjectives. French, German, Italian, Portuguese, and Dutch nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
 No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish or Portuguese variety and furigana follow you through your own browser account. A second switch copies word marks too. Both are off until you turn them on. If the marks do not fit, they stay on this browser. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
@@ -118,6 +118,7 @@ The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json
 - English to German is built by `scripts/build_pack_de.py` from FrequencyWords and WikDict en-de / de-en. Nouns are stored bare and capitalised.
 - English to Italian is built by `scripts/build_pack_it.py` from FrequencyWords and WikDict en-it / it-en. The swap is the bare word, without an article.
 - English to Portuguese is built by `scripts/build_pack_pt.py` from FrequencyWords (Brazilian and Portugal Portuguese) and WikDict en-pt / pt-en.
+- English to Dutch is built by `scripts/build_pack_nl.py` from FrequencyWords and WikDict en-nl / nl-en.
 
 The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0.
 
